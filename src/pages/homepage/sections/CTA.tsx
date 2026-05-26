@@ -1,3 +1,5 @@
+import { ShinyText } from '@/components/ShinyText';
+
 interface CTAProps {
   onBookDemo: () => void;
 }
@@ -11,7 +13,7 @@ export function CTA({ onBookDemo }: CTAProps) {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-primary/20 blur-[80px] rounded-full pointer-events-none" />
           
           <h2 className="text-3xl md:text-5xl font-heading font-black tracking-tight leading-tight mb-4">
-            Detect earlier. Analyze faster. <br />
+            <ShinyText text="Detect earlier. Analyze faster." speed={3} /> <br />
             <span className="text-primary">Execute smarter.</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed text-balance">

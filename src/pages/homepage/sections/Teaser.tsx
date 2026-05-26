@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Cpu, Layers } from 'lucide-react';
+import { NoiseSignalCanvas } from '@/components/NoiseSignalCanvas';
 
 export function Teaser() {
   // Fade-in animation configs for scroll reveals
@@ -12,10 +13,22 @@ export function Teaser() {
 
   return (
     <section className="py-24 border-t border-border/30 bg-background relative overflow-hidden">
-      {/* Subtle grid pattern background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+      {/* Noise signal background canvas representation of signal-to-noise transition */}
+      <div className="absolute inset-0 z-0 opacity-90 select-none pointer-events-none">
+        {/* Direct blur filter on the canvas to diffuse lines into gorgeous glowing trails */}
+        <div className="absolute inset-0 blur-[2px]">
+          <NoiseSignalCanvas />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+        <div 
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(circle at center, transparent 10%, var(--background) 80%)'
+          }}
+        />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
         {/* Left Text */}
         <motion.div {...scrollReveal} className="space-y-4">
           <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
